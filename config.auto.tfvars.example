@@ -16,3 +16,7 @@ machine_type   = "e2-micro"
 os_family      = "ubuntu-2404-lts-amd64"
 compute_region = "us-central1"
 compute_zone   = "us-central1-a"
+
+// Explicit CIDR IP ranges allowed to access SFTP (TCP port 22)
+// Replace with your organization's egress IPs and GA4 Data Import IP ranges; 0.0.0.0/0 is disallowed
+firewall_ip_ranges = ["203.0.113.10/32"]
