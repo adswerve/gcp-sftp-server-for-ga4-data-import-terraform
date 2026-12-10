@@ -2,9 +2,13 @@
 resource "google_storage_bucket" "file_bucket" {
   name          = "${var.project_id}-${var.name}"
   location      = "US"
-  force_destroy = true
+  force_destroy = false
 
   autoclass {
+    enabled = true
+  }
+
+  versioning {
     enabled = true
   }
 

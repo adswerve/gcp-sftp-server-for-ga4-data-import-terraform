@@ -44,7 +44,7 @@ Terraform will also need to be [installed on your device](https://developer.hash
 17. After completing these steps, you should be able to [upload files to the SFTP server](#how-do-i-connect-to-the-sftp-server-and-upload-files).
 
 ## Configuration Settings
-The `config.auto.tfvars` file should be updated prior to running these Terraform scripts. See table below for details about each variable and whether it requires an update:
+Copy `config.auto.tfvars.example` to `config.auto.tfvars` (ignored by git) and update its values prior to running these Terraform scripts. See table below for details about each variable and whether it requires an update:
 | **Variable** | **Update?** | **Description** |
 |---|---|---|
 | `project_id` | Required | The ID of the GCP project that will contain the SFTP server and its related infrastructure. |
@@ -55,6 +55,7 @@ The `config.auto.tfvars` file should be updated prior to running these Terraform
 | `os_family` | Optional | The Operating System used by the virtual machine running the SFTP server. |
 | `compute_region` | Optional | The region where the Compute Engine machine will run. Make sure that this is aligned with `compute_zone`. |
 | `compute_zone` | Optional | The zone where the Compute Engine machine will run. Make sure that this is aligned with `compute_region`. |
+| `firewall_ip_ranges` | Required | Explicit list of CIDR IP ranges allowed to connect to the SFTP server over TCP port 22 (for example, your organization's egress IPs and GA4 Data Import IP ranges). Wildcard ranges (`0.0.0.0/0`, `::/0`) are not permitted. |
 
 ## SFTP Authentication via Public Key
 2 users will be given access to the SFTP server:
